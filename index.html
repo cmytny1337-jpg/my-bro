@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: file:; base-uri 'none'; form-action 'none'">
+<!-- ДЕМО: сайт ещё не согласован с владельцем. После согласования удалите эту строку и строку robots ниже. -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY BRO — барбершоп в Кокшетау</title>
+<meta name="description" content="Барбершоп MY_BRO_BS: Кокшетау, ул. Еркина Ауельбекова, 141. Ежедневно 10:00–21:00. Запись по телефону и в WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121110;--card:#1d1b19;--line:#35312d;--text:#f3eee6;--muted:#a9a198;--accent:#d8a25e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.6 "Golos Text",system-ui,sans-serif;padding-bottom:84px}
+h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.pole{height:8px;background:repeating-linear-gradient(-45deg,#b23a32 0 14px,#f3eee6 14px 28px,#2b4a7a 28px 42px,#f3eee6 42px 56px)}
+header.wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{font-size:26px;font-weight:700;letter-spacing:.04em;text-decoration:none}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.hero{padding-top:40px;padding-bottom:48px}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#888}
+.open .dot{background:#3ccf6e}.closed .dot{background:#e5534b}
+h1{font-size:clamp(40px,9vw,80px);margin:22px 0 18px}
+h1 em{font-style:normal;color:var(--accent);display:block}
+.lead{color:var(--muted);max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:14px 26px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#17120c;font:700 16px "Golos Text",sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:28px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.note{color:var(--muted);margin-top:18px;font-size:15px}
+.two{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+input,select{width:100%;min-height:48px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:16px "Golos Text",sans-serif;color-scheme:dark}
+.info{list-style:none}
+.info li{padding:16px 0;border-bottom:1px solid var(--line)}
+.info small{display:block;color:var(--muted)}
+.info a{color:var(--accent)}
+footer.wrap{padding-top:28px;padding-bottom:28px;color:var(--muted);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;padding:12px 16px;background:#121110f2;border-top:1px solid var(--line)}
+.bar .btn{flex:1}
+@media(max-width:700px){nav{display:none}.bar{display:flex}.hero{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lang{min-height:44px;padding:0 16px;background:none;color:var(--text);border:1px solid var(--line);border-radius:8px;cursor:pointer;font:500 15px "Golos Text",sans-serif}
+.prices{list-style:none;border-top:1px solid var(--line)}
+.prices li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.prices h3{font-size:22px}
+.prices p{grid-column:1;color:var(--muted);font-size:15px}
+.price{grid-column:2;grid-row:1/span 2;align-self:center;font-weight:700;color:var(--accent);white-space:nowrap}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.shot{aspect-ratio:4/5;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:10px;color:var(--muted);font-size:14px;background:var(--card);overflow:hidden}
+.shot.filled{border-style:solid;padding:0}
+.shot img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="pole"></div>
+<header class="wrap">
+  <a class="brand" href="#top">MY <span>BRO</span></a>
+  <nav><a href="#services" data-i="navPrices"></a><a href="#gallery" data-i="navPhotos"></a><a href="#booking" data-i="navBook"></a><a href="#contacts" data-i="navContacts"></a></nav>
+  <button type="button" class="lang" id="lang"></button>
+</header>
+<main id="top">
+  <div class="wrap hero">
+    <div class="status" id="status"><i class="dot"></i><span></span></div>
+    <h1><span data-i="shop"></span> <em>MY BRO</em></h1>
+    <div class="btns">
+      <a class="btn" href="#booking" data-i="book"></a>
+      <a class="btn ghost" href="tel:+77055546714">+7 705 554-67-14</a>
+    </div>
+  </div>
+
+  <section id="services"><div class="wrap">
+    <h2 data-i="prices"></h2>
+    <ul class="prices" id="prices"></ul>
+    <p class="note" data-i="priceNote"></p>
+  </div></section>
+
+  <section id="gallery"><div class="wrap">
+    <h2 data-i="photos"></h2>
+    <div class="gallery" id="photos"></div>
+  </div></section>
+
+  <section id="booking"><div class="wrap two">
+    <div><h2 data-i="navBook"></h2><p class="lead" data-i="bookText"></p></div>
+    <form id="form">
+      <label><span data-i="name"></span><input name="name" required autocomplete="given-name"></label>
+      <label><span data-i="service"></span><select name="service" id="service"></select></label>
+      <label><span data-i="date"></span><input type="date" name="date" id="date" required></label>
+      <label><span data-i="time"></span><select name="time" id="time" required></select></label>
+      <button class="btn" type="submit" data-i="send"></button>
+    </form>
+  </div></section>
+
+  <section id="contacts"><div class="wrap">
+    <h2 data-i="navContacts"></h2>
+    <ul class="info">
+      <li><small data-i="addrL"></small><span data-i="addr"></span></li>
+      <li><small data-i="hoursL"></small><span data-i="hours"></span></li>
+      <li><small data-i="msg"></small><a href="https://wa.me/77055546714" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+77055546714" target="_blank" rel="noopener">Telegram</a></li>
+    </ul>
+    <!-- Замените href на прямую ссылку на карточку из 2ГИС (кнопка «Поделиться») -->
+    <div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="https://2gis.kz/kokshetau/search/MY_BRO_BS" data-i="gis"></a></div>
+  </div></section>
+</main>
+<footer class="wrap" data-i="footer"></footer>
+<div class="bar"><a class="btn ghost" href="tel:+77055546714" data-i="call"></a><a class="btn" href="#booking" data-i="book"></a></div>
+
+<script>
+/* ============ МЕНЯЙТЕ ТОЛЬКО ЭТОТ БЛОК ============ */
+
+// ЦЕНЫ в тенге, только число: 3000. Пока 0 — на сайте «по запросу».
+const PRICES = {
+  haircut: 0,   // мужская стрижка
+  beard:   0,   // борода
+  combo:   0,   // стрижка + борода
+  kids:    0    // детская стрижка
+};
+
+// ФОТО: положите снимки в папку photos рядом с index.html и впишите путь в src,
+// например 'photos/work1.jpg'. Пока src пустой, видна рамка с подписью.
+const PHOTOS = [
+  { type: 'work', src: '' },   // фото работы
+  { type: 'work', src: '' },   // фото работы
+  { type: 'room', src: '' },   // фото интерьера
+  { type: 'room', src: '' }    // фото интерьера
+];
+
+/* ============ ДАЛЬШЕ МОЖНО НЕ МЕНЯТЬ ============ */
+
+const T = {
+ru: {
+  title:'MY BRO — барбершоп в Кокшетау', navPrices:'Цены', navPhotos:'Фото', navBook:'Запись', navContacts:'Контакты',
+  shop:'Барбершоп', 
+  book:'Записаться', call:'Позвонить', prices:'Услуги и цены', priceNote:'Точную стоимость и свободное время уточняйте по телефону или в WhatsApp.',
+  onRequest:'по запросу',
+  haircut:['Мужская стрижка','Классическая или современная, с укладкой'],
+  beard:['Оформление бороды','Подровняем длину, придадим форму и чёткий контур'],
+  combo:['Стрижка и борода','Всё за один визит'],
+  kids:['Детская стрижка','Для мальчиков'],
+  photos:'Работы и интерьер', work:'Фото работы', room:'Фото интерьера',
+  
+  
+  
+  
+  
+  bookText:'Заполните форму, и откроется WhatsApp с готовым сообщением. Отправьте его и дождитесь подтверждения.',
+  name:'Ваше имя', service:'Услуга', date:'Дата', time:'Время', send:'Записаться через WhatsApp',
+  noSlots:'На этот день записи нет',
+  addrL:'Адрес', addr:'Кокшетау, ул. Еркина Ауельбекова, 141 (остановка «Габдуллина»)', hoursL:'Время работы', hours:'Ежедневно 10:00–21:00',
+  msg:'Мессенджеры', 
+  gis:'Открыть в 2ГИС', footer:'© MY BRO, Кокшетау',
+  open:'Сейчас открыто', closed:'Сейчас закрыто',
+  hello:(n,s,d,t)=>`Здравствуйте! Меня зовут ${n}. Хочу записаться: ${s}, ${d} в ${t}.`
+},
+kk: {
+  title:'MY BRO — Көкшетаудағы барбершоп', navPrices:'Бағалар', navPhotos:'Фото', navBook:'Жазылу', navContacts:'Байланыс',
+  shop:'Барбершоп', 
+  book:'Жазылу', call:'Қоңырау шалу', prices:'Қызметтер мен бағалар', priceNote:'Нақты бағасы мен бос уақытты телефон немесе WhatsApp арқылы біле аласыз.',
+  onRequest:'келісім бойынша',
+  haircut:['Ерлерге шаш қию','Классикалық не заманауи үлгі, сәндеумен'],
+  beard:['Сақал басу','Ұзындығын теңестіріп, пішін береміз'],
+  combo:['Шаш пен сақал','Екеуі де бір келгенде'],
+  kids:['Балаларға шаш қию','Ұл балаларға арналған'],
+  photos:'Жұмыстар мен салон', work:'Жұмыс фотосы', room:'Салон фотосы',
+  
+  
+  
+  
+  
+  bookText:'Форманы толтырсаңыз, дайын хабарламамен WhatsApp ашылады. Хабарламаны жіберіп, жауабын күтіңіз.',
+  name:'Атыңыз', service:'Қызмет', date:'Күні', time:'Уақыты', send:'WhatsApp арқылы жазылу',
+  noSlots:'Бұл күнге бос уақыт жоқ',
+  addrL:'Мекенжай', addr:'Көкшетау, Еркін Әуелбеков көшесі, 141 («Ғабдуллин» аялдамасы)', hoursL:'Жұмыс уақыты', hours:'Күн сайын 10:00–21:00',
+  msg:'Мессенджерлер', 
+  gis:'2ГИС-тен ашу', footer:'© MY BRO, Көкшетау',
+  open:'Қазір ашық', closed:'Қазір жабық',
+  hello:(n,s,d,t)=>`Сәлеметсіз бе! Менің атым ${n}. Жазылайын деп едім: ${s}, ${d}, сағат ${t}.`
+}};
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const now = () => new Date(Date.now() + 5 * 3600e3);   // время Казахстана, UTC+5
+const today = () => now().toISOString().slice(0, 10);
+let lang = 'ru';
+
+function shot(src, label) {
+  const box = el('div', 'shot');
+  if (!src) { box.textContent = label; return box; }
+  const img = el('img'); img.src = src; img.alt = label; img.loading = 'lazy';
+  img.onerror = () => { box.classList.remove('filled'); box.textContent = label; };
+  box.classList.add('filled'); box.append(img); return box;
+}
+
+function slots() {
+  const t = now(), cur = t.getUTCHours() * 60 + t.getUTCMinutes(), sel = $('time'), old = sel.value;
+  sel.innerHTML = '';
+  for (let m = 600; m <= 1200; m += 30) {
+    if ($('date').value === today() && m <= cur) continue;
+    sel.add(new Option(Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0')));
+  }
+  if (!sel.length) sel.add(new Option(T[lang].noSlots, ''));
+  if ([...sel.options].some(o => o.value === old)) sel.value = old;
+}
+
+function render(l) {
+  lang = l; const t = T[l];
+  document.documentElement.lang = l; document.title = t.title;
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t[e.dataset.i]);
+  $('lang').textContent = l === 'ru' ? 'Қазақша' : 'Русский';
+
+  const h = now().getUTCHours(), open = h >= 10 && h < 21;
+  $('status').className = 'status ' + (open ? 'open' : 'closed');
+  $('status').lastElementChild.textContent = open ? t.open : t.closed;
+
+  const chosen = $('service').selectedIndex;
+  $('prices').innerHTML = ''; $('service').innerHTML = '';
+  for (const key in PRICES) {
+    const [title, text] = t[key], li = el('li');
+    li.append(el('h3', '', title), el('p', '', text),
+      el('span', 'price', PRICES[key] ? PRICES[key].toLocaleString('ru-RU') + ' ₸' : t.onRequest));
+    $('prices').append(li); $('service').add(new Option(title));
+  }
+  $('service').selectedIndex = Math.max(chosen, 0);
+
+  $('photos').replaceChildren(...PHOTOS.map(p => shot(p.src, t[p.type])));
+  slots();
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+
+const h0 = now().getUTCHours();
+$('date').min = today();
+$('date').value = h0 >= 20 ? new Date(now().getTime() + 864e5).toISOString().slice(0, 10) : today();
+$('date').addEventListener('change', slots);
+$('lang').addEventListener('click', () => render(lang === 'ru' ? 'kk' : 'ru'));
+let saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
+render(saved === 'kk' ? 'kk' : 'ru');
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = T[lang].hello(f.get('name'), f.get('service'), f.get('date').split('-').reverse().join('.'), f.get('time'));
+  const url = 'https://wa.me/77055546714?text=' + encodeURIComponent(text);
+  if (!window.open(url, '_blank')) location.href = url;
+});
+</script>
+</body>
+</html>
